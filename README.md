@@ -71,17 +71,21 @@ The dataset also deliberately includes:
 
 ## Running it yourself
 
+> **Warning:** `01_schema_creation.sql` drops and recreates the `uk_hotel_management` database. Use a disposable MySQL instance or back up any existing database with that name first. The demonstration scripts intentionally produce errors; check for unexpected errors too.
+
+These instructions are for a reader who wants to reproduce the project. Run them from the repository folder. On Windows, use Command Prompt for the redirection commands below, or open the files in MySQL Workbench and execute them in order. Workbench may stop at an expected error in the demonstration files; continue with the remaining statements as appropriate.
+
 Requires MySQL 8.0+ (constraint-name-in-error-message behaviour and
 `CHECK` constraint enforcement both depend on 8.0's InnoDB implementation).
 
 ```bash
-mysql -u root < 01_schema_creation.sql
-mysql -u root < 02_data_insertion.sql
-mysql -u root --force uk_hotel_management < 03_constraint_violation_demos.sql
-mysql -u root --force uk_hotel_management < 04_referential_integrity_demos.sql
-mysql -u root uk_hotel_management < 05_join_queries.sql
-mysql -u root uk_hotel_management < 06_interview_tasks.sql
-mysql -u root --force uk_hotel_management < 07_troubleshooting.sql
+mysql -u root -p < 01_schema_creation.sql
+mysql -u root -p < 02_data_insertion.sql
+mysql -u root -p --force uk_hotel_management < 03_constraint_violation_demos.sql
+mysql -u root -p --force uk_hotel_management < 04_referential_integrity_demos.sql
+mysql -u root -p uk_hotel_management < 05_join_queries.sql
+mysql -u root -p uk_hotel_management < 06_interview_tasks.sql
+mysql -u root -p --force uk_hotel_management < 07_troubleshooting.sql
 ```
 
 `--force` is required for `03`, `04` and `07` because those files
